@@ -1,7 +1,7 @@
 /* Hover scanner: explains whatever is under the pointer. */
 
 import {geom, partById, pv} from '../board/geometry.js';
-import {CHIP_FN, PART_INFO, SIG_INFO} from '../content/parts.js';
+import {PART_INFO, SIG_INFO} from '../content/parts.js';
 import {$, esc} from '../core/dom.js';
 import {chipDef, G, lvl, mkNo} from '../core/state.js';
 
@@ -24,14 +24,13 @@ export function scanFor(t) {
     if (PART_INFO[p.kind]) return PART_INFO[p.kind];
     if (p.kind === 'in') return [`Input ${lvl().inputs[p.pin]}`, G.free ? 'Click to toggle. Double-click to rename. Name it CLK to drive it with the clock.' : 'Click to toggle between 0 and 1. Diagnostics drive this pin during tests.'];
     if (p.kind === 'out') return [`Output ${lvl().outputs[p.pin]}`, G.free ? 'Double-click to rename.' : 'Diagnostics read this pin. It must be driven to 0 or 1, never left floating.'];
-    const e = lvl().palette.find(x => x.chip === p.chip);
     const d = chipDef(p.chip);
-    return [`${d.label} chip`, `${esc(CHIP_FN[p.chip] || d.summary || '')} ${G.free ? 'Library component' : `Fabricated on Mk ${mkNo(p.chip)}`}.`];
+    return [`${d.label} chip`, `${esc(d.summary || '')} ${G.free ? 'Library component' : `Fabricated on Mk ${mkNo(p.chip)}`}.`];
   }
   const tile = t.closest && t.closest('[data-pal]');
   if (tile) {
     const e = lvl().palette[+tile.dataset.pal];
-    if (e.kind === 'chip') return [`${e.label} chip`, `${esc(CHIP_FN[e.chip] || '')} ${G.free ? 'Library component' : `Your design from Mk ${mkNo(e.chip)}`}.`];
+    if (e.kind === 'chip') { const d = chipDef(e.chip); return [`${e.label} chip`, `${esc((d && d.summary) || '')} ${G.free ? 'Library component' : `Your design from Mk ${mkNo(e.chip)}`}.`]; }
     if (e.kind === 'in' || e.kind === 'out') return [e.kind === 'in' ? 'Input pin' : 'Output pin', 'Adds a named pin to your circuit. Double-click a pin on the board to rename it.'];
     return PART_INFO[e.kind];
   }

@@ -44,7 +44,7 @@ export function renderListing() {
   const el = $('#listing'); if (!el) return;
   const rom = partById(G.romTarget); if (!rom) return;
   const data = rom.data || [], a = romAddr(rom);
-  $('#asmInfo').textContent = 'Ctrl+Enter also loads';
+  $('#asmInfo').textContent = 'Ctrl+Enter (\u2318+Enter on a Mac) also loads';
   el.innerHTML = Array.from({length: 16}, (_, i) => {
     const x = data[i] || 0, op = ISA.find(o => o[1] === x >> 4);
     const txt = op ? (op[2] ? `${op[0]} ${x & 15}` : op[0]) : '?';

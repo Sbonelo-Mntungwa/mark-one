@@ -107,6 +107,7 @@ Select a ROM on the board to write assembly. Labels end with a colon and comment
 | R / Del | Rotate / delete the selected part |
 | P | Print the schematic |
 | X / C | Reset the simulation / clear the board |
+| F / L | Recenter the view / open the lesson |
 
 Right-click deletes, drag the floor to pan, scroll to zoom.
 

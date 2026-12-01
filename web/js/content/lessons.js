@@ -7,7 +7,7 @@ export const LESSONS = {
   not: {t: 'The MOSFET', d: 'mosfet', b: 'A transistor is a switch. The gate G decides whether S and D are connected. An NMOS conducts when G is 1, a PMOS when G is 0. An output that is connected to neither 1 nor 0 floats.'},
   nand: {t: 'NAND', d: 'model', b: 'NOT AND: Y is 0 only when every input is 1.'},
   nor: {t: 'NOR', d: 'model', b: 'NOT OR: Y is 1 only when every input is 0.'},
-  and: {t: 'Chips', d: 'model', b: 'From here on you can build with chips: sealed copies of designs you verified. AND is 1 only when both inputs are 1.'},
+  and: {t: 'Chips', d: 'model', b: 'A chip is a sealed copy of a design you verified. Your inverter, NAND and NOR are chips now, and every Mark you pass adds one more. AND is 1 only when both inputs are 1.'},
   or: {t: 'OR', d: 'model', b: 'OR is 1 when at least one input is 1.'},
   xor: {t: 'Exclusive OR', d: 'model', b: 'XOR answers one question: are these two bits different?'},
   mux: {t: 'The multiplexer', d: 'model', b: 'A switch controlled by a signal: SEL chooses which input reaches Y.'},

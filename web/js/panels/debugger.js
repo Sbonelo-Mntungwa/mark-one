@@ -46,7 +46,7 @@ export function renderDebugger() {
   };
   let s = `<div class="row"><button id="dbStep" title="Execute one instruction (Space)">Step</button><button id="dbRun" class="prime" title="Run to a breakpoint or HLT (H)">Run</button><button id="dbReset" title="Restart from address 0 (X)">Reset</button></div>
     <div class="dbcur">Next: <b>${esc(current())}</b></div>`;
-  if (lvl().inputs.indexOf('CLK') < 0) s += `<div class="note mis">Name an input CLK and wire it to the clock to step and run.</div>`;
+  if (lvl().inputs.indexOf('CLK') < 0) s += `<div class="note mis">Name an input CLK, wired to your CPU's clock pin, to step and run.</div>`;
   if (!G.internals.length) s += `<div class="note">No chip on this board stores state yet.</div>`;
   for (const c of G.internals) {
     s += `<div class="dbchip"><div class="dbname">${esc(partLabel(c.part))}</div>`;

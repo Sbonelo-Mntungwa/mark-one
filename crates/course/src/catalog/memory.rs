@@ -14,7 +14,7 @@ pub fn levels() -> Vec<Level> {
             "A latch with a gate. While E is 1, Q follows D. When E drops to 0, Q holds its last value."),
         lv("dff", "D flip-flop", CHAPTER, "DFF", s(&["D", "CLK"]), s(&["Q"]), true, 46,
             Test::Clocked { ctrl: 1, init: vec![vec![false, false], vec![false, true], vec![false, false]], steps: 200 },
-            "Q takes the value of D only at the instant CLK rises from 0 to 1, and ignores D the rest of the time. Use the Clock and Pulse buttons to drive CLK."),
+            "Q takes the value of D only at the instant CLK rises from 0 to 1, and ignores D the rest of the time. Press Space to pulse CLK, or K to run the clock."),
         lv("reg_bit", "Register bit", CHAPTER, "REG1", s(&["D", "LOAD", "CLK"]), s(&["Q"]), true, 60,
             Test::Clocked { ctrl: 2, init: reg_init(3, 1, 2), steps: 200 },
             "One bit of a register. On each rising clock edge: if LOAD is 1, store D, otherwise keep the current value."),

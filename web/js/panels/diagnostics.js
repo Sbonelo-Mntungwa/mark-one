@@ -34,7 +34,7 @@ export async function runDiagnostics() {
   if (r.error) { box.innerHTML = `<div class="hd">Cannot run diagnostics</div><div class="note">${esc(r.error)}</div>`; say(r.error, 'bad'); return; }
   if (r.program && !r.failure) {
     const pr = r.program;
-    const firstBad = pr.outs.findIndex((v, i) => v !== pr.want[i]);
+    const firstBad = pr.outs.findIndex((v, i) => i < pr.want.length && v !== pr.want[i]);
     box.innerHTML = `<div class="hd">Program output does not match</div><div class="kv">
       <span class="k">Wanted</span><span class="v">${pr.want.join(', ')}</span>
       <span class="k">Got</span><span class="v">${pr.outs.length ? pr.outs.map((v, i) => `<span class="${v !== pr.want[i] ? 'mis' : ''}">${v}</span>`).join(', ') : 'nothing'}</span>
